@@ -53,8 +53,10 @@ jobs:
         uses: trufflesecurity/trufflehog@main
         with:
           path: ./
-          base: ${{ github.event.repository.default_branch }}
-          head: HEAD
+          # Only pull requests compare against develop. Pushes and manual runs
+          # use the action's event-based range (develop vs develop has nothing to scan).
+          base: ${{ github.event_name == 'pull_request' && github.event.repository.default_branch || '' }}
+          head: ${{ github.event_name == 'pull_request' && 'HEAD' || '' }}
           extra_args: --debug --only-verified
       - name: git secrets
         run: |
