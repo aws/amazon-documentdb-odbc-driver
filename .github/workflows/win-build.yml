@@ -68,6 +68,9 @@ jobs:
   build-windows32:
     runs-on: windows-2022
     needs: trufflehog-git-secrets-scan
+    permissions:
+      contents: read
+      id-token: write # Request the GitHub OIDC token used for signing
     steps:
     - uses: actions/checkout@v2
     # TODO Reactivate cppcheck
@@ -186,14 +189,11 @@ jobs:
 
     - name: "Configure AWS credentials"
       if: ${{env.SIGNING_ENABLED == 'true'}}
-      uses: aws-actions/configure-aws-credentials@v1
+      # GitHub OIDC. The signer role trusts only workflows on develop.
+      uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
       with:
-        role-skip-session-tagging: true
-        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         aws-region: us-west-2
         role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
-        role-external-id: ${{ secrets.AWS_ROLE_EXTERNAL_ID }}
         role-duration-seconds: 3600
 
     - name: Sign Executables
@@ -289,6 +289,9 @@ jobs:
   build-windows64:
     runs-on: windows-2022
     needs: trufflehog-git-secrets-scan
+    permissions:
+      contents: read
+      id-token: write # Request the GitHub OIDC token used for signing
     steps:
     - uses: actions/checkout@v2
     # TODO Reactivate cppcheck
@@ -393,14 +396,11 @@ jobs:
 
     - name: "Configure AWS credentials"
       if: ${{env.SIGNING_ENABLED == 'true'}}
-      uses: aws-actions/configure-aws-credentials@v1
+      # GitHub OIDC. The signer role trusts only workflows on develop.
+      uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
       with:
-        role-skip-session-tagging: true
-        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         aws-region: us-west-2
         role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
-        role-external-id: ${{ secrets.AWS_ROLE_EXTERNAL_ID }}
         role-duration-seconds: 3600
 
     - name: Sign Executables
