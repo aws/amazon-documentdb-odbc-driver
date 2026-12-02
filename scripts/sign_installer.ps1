@@ -52,7 +52,7 @@ function Invoke-SignFile {
 
     # Upload unsigned .exe to S3 Bucket
     Write-Host "Obtaining version id and uploading unsigned .exe to S3 Bucket"
-    $versionId = $( aws s3api put-object --bucket $AwsUnsignedBucket --key $AwsKey --body $SourcePath --acl bucket-owner-full-control | jq '.VersionId' )
+    $versionId = $( aws s3api put-object --bucket $AwsUnsignedBucket --key $AwsKey --body $SourcePath --acl bucket-owner-full-control | jq -r '.VersionId' )
     $jobId = ""
 
     if ([string]::IsNullOrEmpty($versionId)) {
